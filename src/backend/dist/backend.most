@@ -1,0 +1,238 @@
+// Version: 1.0.0
+type ChatMessage__559859432 =
+  {
+    content : Text;
+    id : Nat;
+    role : MessageRole__512297421;
+    timestamp : Timestamp__753029554;
+    userId : UserId__1023572875
+  };
+type ChatMessage__665074443 = ChatMessage__559859432;
+type ContentType__790066569 = {#motivational; #quote; #story};
+type DailyContent__485994379 = DailyContent__883371911;
+type DailyContent__883371911 =
+  {
+    author : ?Text;
+    contentType : ContentType__790066569;
+    createdAt : Timestamp__622751799;
+    id : Nat;
+    text : Text
+  };
+type DailyXp__174225396 = DailyXp__826856091;
+type DailyXp__826856091 =
+  {
+    date : DateText__768477167;
+    var streak : Nat;
+    var tasksCompleted : [Text];
+    userId : UserId__788848504;
+    var xpEarned : Nat
+  };
+type DateText__762537557 = Text;
+type DateText__768477167 = DateText__762537557;
+type DateText__935175526 = DateText__762537557;
+type DateText__975103305 = DateText__762537557;
+type DateText__995954386 = DateText__762537557;
+type ExerciseLog__123373602 =
+  {
+    date : DateText__935175526;
+    durationMinutes : ?Nat;
+    exerciseName : Text;
+    id : Nat;
+    notes : ?Text;
+    reps : ?Nat;
+    sets : ?Nat;
+    userId : UserId__822670417
+  };
+type ExerciseLog__898642405 = ExerciseLog__123373602;
+type FitnessGoal__430280701 =
+  {#chest_focus; #fat_loss; #maintenance; #muscle_gain; #six_pack};
+type FitnessGoal__679178025 =
+  {#chest_focus; #fat_loss; #maintenance; #muscle_gain; #six_pack};
+type FitnessPlan__354598222 = FitnessPlan__983748945;
+type FitnessPlan__983748945 =
+  {
+    var aiGeneratedPlan : Text;
+    createdAt : Timestamp__220541128;
+    goal : FitnessGoal__430280701;
+    height : Float;
+    id : Nat;
+    userId : UserId__822670417;
+    weight : Float
+  };
+type HairAnalysisResult__143143723 =
+  {densityScore : Nat; greyPercent : Nat; hairfallLevel : Nat};
+type HairReport__1063750351 =
+  {
+    var analysisResult : ?HairAnalysisResult__143143723;
+    var dietPlan : ?SkinDietPlan__703093398;
+    id : Nat;
+    imageUrl : Text;
+    var oilSuggestions : [Text];
+    var status : ReportStatus__450589745;
+    timestamp : Timestamp__376812778;
+    userId : UserId__913584208;
+    var weeklyRoutine : [Text]
+  };
+type HairReport__467930552 = HairReport__1063750351;
+type HealthLog__22456385 =
+  {
+    var caloriesIntake : ?Nat;
+    var dailyNote : ?Text;
+    date : DateText__975103305;
+    var mood : ?Mood__120664978;
+    var sleepHours : ?Float;
+    userId : UserId__1072319785;
+    var waterGlasses : ?Nat
+  };
+type HealthLog__424093822 = HealthLog__22456385;
+type MeditationSession__605015193 =
+  {
+    var completed : Bool;
+    date : DateText__995954386;
+    durationMinutes : Nat;
+    id : Nat;
+    sessionType : SessionType__12495819;
+    userId : UserId__536700965
+  };
+type MeditationSession__637924573 = MeditationSession__605015193;
+type MessageRole__512297421 = {#assistant; #user};
+type Mood__120664978 = {#calm; #focused; #high_energy; #stressed};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type ReportStatus__450589745 = {#complete; #failed; #pending};
+type SessionType__12495819 = {#anxiety_relief; #focus; #sleep};
+type SkinAnalysisResult__114745056 =
+  {acneLevel : Nat; oilLevel : Nat; smoothnessScore : Nat};
+type SkinDietPlan__703093398 = {toAvoid : [Text]; toEat : [Text]};
+type SkinReport__456729949 =
+  {
+    var analysisResult : ?SkinAnalysisResult__114745056;
+    var dietPlan : ?SkinDietPlan__703093398;
+    id : Nat;
+    imageUrl : Text;
+    var morningRoutine : [Text];
+    var nightRoutine : [Text];
+    var status : ReportStatus__450589745;
+    timestamp : Timestamp__376812778;
+    userId : UserId__913584208
+  };
+type SkinReport__578877808 = SkinReport__456729949;
+type Timestamp__144199673 = Timestamp__301639476;
+type Timestamp__220541128 = Timestamp__301639476;
+type Timestamp__301639476 = Int;
+type Timestamp__376812778 = Timestamp__301639476;
+type Timestamp__622751799 = Timestamp__301639476;
+type Timestamp__753029554 = Timestamp__301639476;
+type UserId__1023572875 = UserId__158757552;
+type UserId__1072319785 = UserId__158757552;
+type UserId__158757552 = Principal;
+type UserId__536700965 = UserId__158757552;
+type UserId__788848504 = UserId__158757552;
+type UserId__822670417 = UserId__158757552;
+type UserId__913584208 = UserId__158757552;
+type UserId__914439993 = UserId__158757552;
+type UserProfile__446616884 =
+  {
+    createdAt : Timestamp__144199673;
+    var email : Text;
+    var fitnessGoal : ?FitnessGoal__679178025;
+    var height : ?Float;
+    id : UserId__914439993;
+    var isPremium : Bool;
+    var profileImageUrl : ?Text;
+    var subscriptionExpiresAt : ?Timestamp__144199673;
+    trialExpiresAt : Timestamp__144199673;
+    var username : Text;
+    var weight : ?Float
+  };
+type UserProfile__650547330 = UserProfile__446616884;
+type WaterLog__599329068 =
+  {
+    date : DateText__975103305;
+    var glasses : Nat;
+    var goalGlasses : Nat;
+    userId : UserId__1072319785
+  };
+type WaterLog__813174894 = WaterLog__599329068;
+type WeeklyXpEntry__419844998 = WeeklyXpEntry__745378078;
+type WeeklyXpEntry__745378078 =
+  {var totalXp : Nat; userId : UserId__788848504; weekKey : Text};
+actor {
+  stable chatMessages :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ChatMessage__665074443]];
+      var elementIndex : Nat__490723111
+    };
+  stable contentItems :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?DailyContent__485994379]];
+      var elementIndex : Nat__490723111
+    };
+  stable exerciseLogs :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ExerciseLog__898642405]];
+      var elementIndex : Nat__490723111
+    };
+  stable fitnessPlans :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?FitnessPlan__354598222]];
+      var elementIndex : Nat__490723111
+    };
+  stable hairReports :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?HairReport__467930552]];
+      var elementIndex : Nat__490723111
+    };
+  stable healthLogs :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?HealthLog__424093822]];
+      var elementIndex : Nat__490723111
+    };
+  stable meditationSessions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?MeditationSession__637924573]];
+      var elementIndex : Nat__490723111
+    };
+  stable nextChatId : {var value : Nat};
+  stable nextContentId : {var value : Nat};
+  stable nextFitnessId : {var value : Nat};
+  stable nextMeditationId : {var value : Nat};
+  stable nextReportId : {var value : Nat};
+  stable profiles :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?UserProfile__650547330]];
+      var elementIndex : Nat__490723111
+    };
+  stable skinReports :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?SkinReport__578877808]];
+      var elementIndex : Nat__490723111
+    };
+  stable waterLogs :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?WaterLog__813174894]];
+      var elementIndex : Nat__490723111
+    };
+  stable weeklyXp :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?WeeklyXpEntry__419844998]];
+      var elementIndex : Nat__490723111
+    };
+  stable xpLogs :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?DailyXp__174225396]];
+      var elementIndex : Nat__490723111
+    }
+};

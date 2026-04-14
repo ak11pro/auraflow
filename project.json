@@ -1,0 +1,33 @@
+{
+  "overview": "AuraFlow is a premium AI-powered wellness super-app that combines health tracking, skin and hair AI analysis, fitness coaching, meditation guidance, and a rich gamification system with XP streaks and global leaderboards. Built with a stunning dark-glowing aesthetic featuring glassmorphism cards and animated icons.",
+  "features": [
+    "Animated 'Aura' mascot with glowing orb splash screen and login character that blinks",
+    "6 daily health trackers: health log, skin AI, hair AI, fitness, water intake, meditation",
+    "AI chat wellness assistant with typing animation and purple/glass message bubbles",
+    "XP gamification system: +5 XP per task, 150 XP unlocks premium for 1 week",
+    "Weekly global leaderboard (anonymous, weekly reset)",
+    "Skin AI: upload photo, get personalized routine + diet plan for glowing skin",
+    "Hair AI: upload photo, get density/growth routine and diet suggestions",
+    "Fitness planner: input height/weight/goal, AI generates weekly workout plan",
+    "Breathing meditation timer with animated expand/contract circle",
+    "Daily streak fire counter with milestone rewards",
+    "1-month free trial then premium upgrade at 99/month",
+    "Profile with uploadable picture, XP level, achievements",
+    "Daily quotes and motivational content rotation",
+    "Dark #0B0F1A theme with #7C4DFF purple glow and #00E5FF neon accent, glassmorphism"
+  ],
+  "category": "health-wellness",
+  "tags": [
+    "wellness",
+    "health-tracking",
+    "ai",
+    "fitness",
+    "meditation",
+    "skincare",
+    "haircare",
+    "gamification",
+    "leaderboard",
+    "dark-theme"
+  ],
+  "last_updated": "2026-04-13T18:02:07.091Z"
+}

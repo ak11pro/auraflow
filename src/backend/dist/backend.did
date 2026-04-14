@@ -1,0 +1,296 @@
+type WaterLogPublic = 
+ record {
+   date: DateText;
+   glasses: nat;
+   goalGlasses: nat;
+   userId: UserId;
+ };
+type UserProfilePublic = 
+ record {
+   createdAt: Timestamp;
+   email: text;
+   fitnessGoal: opt FitnessGoal;
+   height: opt float64;
+   id: UserId;
+   isPremium: bool;
+   isTrialActive: bool;
+   profileImageUrl: opt text;
+   subscriptionExpiresAt: opt Timestamp;
+   trialExpiresAt: Timestamp;
+   username: text;
+   weight: opt float64;
+ };
+type UserId = principal;
+type UpsertHealthLogInput = 
+ record {
+   caloriesIntake: opt nat;
+   dailyNote: opt text;
+   date: DateText;
+   mood: opt Mood;
+   sleepHours: opt float64;
+   waterGlasses: opt nat;
+ };
+type UpdateSkinReportInput = 
+ record {
+   analysisResult: SkinAnalysisResult;
+   dietPlan: SkinDietPlan;
+   morningRoutine: vec text;
+   nightRoutine: vec text;
+   reportId: nat;
+   status: ReportStatus;
+ };
+type UpdateProfileInput = 
+ record {
+   email: opt text;
+   fitnessGoal: opt FitnessGoal;
+   height: opt float64;
+   profileImageUrl: opt text;
+   username: opt text;
+   weight: opt float64;
+ };
+type UpdateHairReportInput = 
+ record {
+   analysisResult: HairAnalysisResult;
+   dietPlan: SkinDietPlan;
+   oilSuggestions: vec text;
+   reportId: nat;
+   status: ReportStatus;
+   weeklyRoutine: vec text;
+ };
+type Timestamp = int;
+type SkinReportPublic = 
+ record {
+   analysisResult: opt SkinAnalysisResult;
+   dietPlan: opt SkinDietPlan;
+   id: nat;
+   imageUrl: text;
+   morningRoutine: vec text;
+   nightRoutine: vec text;
+   status: ReportStatus;
+   timestamp: Timestamp;
+   userId: UserId;
+ };
+type SkinDietPlan = 
+ record {
+   toAvoid: vec text;
+   toEat: vec text;
+ };
+type SkinAnalysisResult = 
+ record {
+   acneLevel: nat;
+   oilLevel: nat;
+   smoothnessScore: nat;
+ };
+type SessionType = 
+ variant {
+   anxiety_relief;
+   focus;
+   sleep;
+ };
+type SendMessageInput = 
+ record {
+   content: text;
+   role: MessageRole;
+ };
+type ReportStatus = 
+ variant {
+   complete;
+   failed;
+   pending;
+ };
+type Mood = 
+ variant {
+   calm;
+   focused;
+   high_energy;
+   stressed;
+ };
+type MessageRole = 
+ variant {
+   assistant;
+   user;
+ };
+type MeditationSessionPublic = 
+ record {
+   completed: bool;
+   date: DateText;
+   durationMinutes: nat;
+   id: nat;
+   sessionType: SessionType;
+   userId: UserId;
+ };
+type LogWaterInput = 
+ record {
+   date: DateText;
+   glasses: nat;
+   goalGlasses: opt nat;
+ };
+type LogMeditationInput = 
+ record {
+   completed: bool;
+   date: DateText;
+   durationMinutes: nat;
+   sessionType: SessionType;
+ };
+type LogExerciseInput = 
+ record {
+   date: DateText;
+   durationMinutes: opt nat;
+   exerciseName: text;
+   notes: opt text;
+   reps: opt nat;
+   sets: opt nat;
+ };
+type LeaderboardEntry = 
+ record {
+   avatarUrl: opt text;
+   rank: nat;
+   username: text;
+   weeklyXp: nat;
+ };
+type HealthLogPublic = 
+ record {
+   caloriesIntake: opt nat;
+   dailyNote: opt text;
+   date: DateText;
+   mood: opt Mood;
+   sleepHours: opt float64;
+   userId: UserId;
+   waterGlasses: opt nat;
+ };
+type HairReportPublic = 
+ record {
+   analysisResult: opt HairAnalysisResult;
+   dietPlan: opt SkinDietPlan;
+   id: nat;
+   imageUrl: text;
+   oilSuggestions: vec text;
+   status: ReportStatus;
+   timestamp: Timestamp;
+   userId: UserId;
+   weeklyRoutine: vec text;
+ };
+type HairAnalysisResult = 
+ record {
+   densityScore: nat;
+   greyPercent: nat;
+   hairfallLevel: nat;
+ };
+type FitnessPlanPublic = 
+ record {
+   aiGeneratedPlan: text;
+   createdAt: Timestamp;
+   goal: FitnessGoal;
+   height: float64;
+   id: nat;
+   userId: UserId;
+   weight: float64;
+ };
+type FitnessGoal = 
+ variant {
+   chest_focus;
+   fat_loss;
+   maintenance;
+   muscle_gain;
+   six_pack;
+ };
+type ExerciseLog = 
+ record {
+   date: DateText;
+   durationMinutes: opt nat;
+   exerciseName: text;
+   id: nat;
+   notes: opt text;
+   reps: opt nat;
+   sets: opt nat;
+   userId: UserId;
+ };
+type DateText = text;
+type DailyXpPublic = 
+ record {
+   date: DateText;
+   streak: nat;
+   tasksCompleted: vec text;
+   userId: UserId;
+   xpEarned: nat;
+ };
+type DailyContent = 
+ record {
+   author: opt text;
+   contentType: ContentType;
+   createdAt: Timestamp;
+   id: nat;
+   "text": text;
+ };
+type CreateSkinReportInput = record {imageUrl: text;};
+type CreateProfileInput = 
+ record {
+   email: text;
+   username: text;
+ };
+type CreateHairReportInput = record {imageUrl: text;};
+type CreateFitnessPlanInput = 
+ record {
+   aiGeneratedPlan: text;
+   goal: FitnessGoal;
+   height: float64;
+   weight: float64;
+ };
+type ContentType = 
+ variant {
+   motivational;
+   quote;
+   story;
+ };
+type CompleteTaskInput = record {taskName: text;};
+type ChatMessage = 
+ record {
+   content: text;
+   id: nat;
+   role: MessageRole;
+   timestamp: Timestamp;
+   userId: UserId;
+ };
+service : {
+  activatePremium: (expiresAt: int) -> ();
+  addContent: (contentType: ContentType, "text": text, author: opt text) ->
+   (DailyContent);
+  clearChatHistory: () -> ();
+  completeMeditationSession: (sessionId: nat) -> ();
+  completeTask: (input: CompleteTaskInput) -> (DailyXpPublic);
+  createFitnessPlan: (input: CreateFitnessPlanInput) -> (FitnessPlanPublic);
+  createHairReport: (input: CreateHairReportInput) -> (HairReportPublic);
+  createProfile: (input: CreateProfileInput) -> (UserProfilePublic);
+  createSkinReport: (input: CreateSkinReportInput) -> (SkinReportPublic);
+  getChatHistory: (limit: opt nat) -> (vec ChatMessage) query;
+  getDailyQuote: () -> (opt DailyContent) query;
+  getDailyXp: (date: DateText) -> (opt DailyXpPublic) query;
+  getExerciseLogs: (date: opt DateText) -> (vec ExerciseLog) query;
+  getHealthLogs: () -> (vec HealthLogPublic) query;
+  getMeditationSessions: (date: opt DateText) ->
+   (vec MeditationSessionPublic) query;
+  getMotivationalContent: (contentType: ContentType) ->
+   (vec DailyContent) query;
+  getMyFitnessPlans: () -> (vec FitnessPlanPublic) query;
+  getMyHairReports: () -> (vec HairReportPublic) query;
+  getMyProfile: () -> (opt UserProfilePublic) query;
+  getMySkinReports: () -> (vec SkinReportPublic) query;
+  getPremiumStatus: () ->
+   (record {
+      isPremium: bool;
+      isTrialActive: bool;
+      subscriptionExpiresAt: opt int;
+    }) query;
+  getWaterLogs: () -> (vec WaterLogPublic) query;
+  getWeeklyLeaderboard: () -> (vec LeaderboardEntry) query;
+  hasWeeklyPremiumUnlock: () -> (bool) query;
+  logExercise: (input: LogExerciseInput) -> (ExerciseLog);
+  logMeditationSession: (input: LogMeditationInput) ->
+   (MeditationSessionPublic);
+  logWater: (input: LogWaterInput) -> (WaterLogPublic);
+  sendChatMessage: (input: SendMessageInput) -> (ChatMessage);
+  updateHairReport: (input: UpdateHairReportInput) -> ();
+  updateProfile: (input: UpdateProfileInput) -> (UserProfilePublic);
+  updateSkinReport: (input: UpdateSkinReportInput) -> ();
+  upsertHealthLog: (input: UpsertHealthLogInput) -> (HealthLogPublic);
+}
